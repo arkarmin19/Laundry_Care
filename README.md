@@ -133,3 +133,23 @@ keep the most confident one).
   `korean` in Roboflow so you can check their accuracy separately.
 - EasyOCR downloads its Thai and English models (~100 MB) the first time the app scans a label.
 - Garment colour comes from the user, not from the image.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| PowerShell says "running scripts is disabled" when activating `.venv` | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or use Command Prompt with `.venv\Scripts\activate.bat`. |
+| `pip install -r requirements.txt` fails to find PyTorch | Check `python --version`. It must be 3.10–3.12. Delete `.venv` and create it again with a supported version. |
+| The tests don't end with `Ran 46 tests ... OK` | Run them from the project root (the `Laundry_Care` folder) with `.venv` activated. |
+| The first scan takes a long time | EasyOCR is downloading its Thai and English models (~100 MB). Stay online and wait. Later scans are faster. |
+| Symbols appear quickly but the fabric text takes ~10 s | This is normal on a CPU. OCR runs in under a second on a GPU. |
+| Scan mode can't find the model | Make sure `models/best.pt` exists. After training, copy the new `best.pt` from the notebook's output to `models/`. |
+| "No symbols detected" (rule R00) | Retake the photo with the label flat, in focus, well lit and filling most of the picture. |
+| Washtub temperatures or iron dots are wrong | These are the weakest classes because the detail is very small. Take the photo closer, and check them against the label's printed text. |
+| A 50°C washtub is shown as 40°C | There is no `wash_50` class yet (see [Known limitations](#known-limitations)). |
+| No dye-bleed or fading warning | Rules R08 and R09 depend on the garment colour, which comes from you. Make sure it is set in the app. |
+| Chinese or Korean fabric text is not read | The OCR only loads Thai and English. Add the EasyOCR model for that script in `carescan/ocr.py`. |
+| The notebook can't find the project files | Upload the folder to `My Drive/carescan`, or change `PROJECT` in the first cell. Choose a T4 GPU in **Runtime → Change runtime type**. |
+| A class from a public dataset is missing after merging | Add its name to `configs/class_aliases.yaml` and run the merge again. Check the result with `scripts/check_balance.py`. |
+| Streamlit Cloud build fails or OpenCV won't import | Check that Python **3.12** is selected in **Advanced settings** and that `packages.txt` is in the repository. The first build takes several minutes. |
+| The online app shows a sleeping page | Apps sleep after 12 hours without visitors. Click to wake it and wait a minute. |
