@@ -44,7 +44,7 @@ Use Python 3.10–3.12. The first scan downloads EasyOCR's Thai and English mode
 
 ## Deploy online (Streamlit Community Cloud, free)
 
-1. Sign in at [share.streamlit.io](https://share.streamlit.io) with the GitHub account that owns this repo.
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with the GitHub.
 2. **Create app** → **Deploy a public app from GitHub** → repository `arkarmin19/Laundry_Care`,
    branch `main`, main file path `app/streamlit_app.py`.
 3. **Advanced settings** → Python **3.12** → **Deploy**.
